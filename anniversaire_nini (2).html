@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Nini</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Dancing+Script:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root{
+  --paper: #F3EBD9;
+  --paper-shadow: #e2d6b8;
+  --ink: #362f2a;
+  --ink-soft: #6b6055;
+  --rose: #c96a6e;
+  --rose-deep: #9c4a4d;
+  --gold: #b8924f;
+  --navy-0: #1a0f14;
+  --navy-1: #2a161c;
+  --navy-2: #3d1e25;
+  --gold-star: #e7cd8f;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100vh;
+  font-family:'Cormorant Garamond', serif;
+  background: var(--paper);
+  color:var(--ink);
+  overflow-x:hidden;
+  transition: background 1.4s ease;
+}
+
+body.space-mode{
+  background: radial-gradient(ellipse at 50% 20%, var(--navy-2), var(--navy-0) 75%);
+  color: #f1ead9;
+}
+
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  transition: opacity 1.8s ease;
+  z-index:0;
+}
+.stars.show{opacity:1;}
+.star{
+  position:absolute;
+  background: var(--gold-star);
+  border-radius:50%;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.25;}
+  50%{opacity:1;}
+}
+
+.stage{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:2rem 1.25rem;
+  text-align:center;
+}
+.stage.active{display:flex;}
+
+.fade-in{
+  animation: fadeUp .9s ease both;
+}
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(18px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* ---- Envelope ---- */
+.envelope-wrap{cursor:pointer;}
+.envelope{
+  width:280px;
+  height:190px;
+  background: var(--paper-shadow);
+  border-radius:6px;
+  position:relative;
+  box-shadow: 0 10px 30px rgba(60,45,20,.25);
+  overflow:hidden;
+}
+.envelope::before{
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0;
+  height:0;
+  border-left:140px solid transparent;
+  border-right:140px solid transparent;
+  border-top:95px solid #e9dcbc;
+  z-index:2;
+}
+.envelope::after{
+  content:"";
+  position:absolute;
+  bottom:0; left:0; right:0; top:60px;
+  background:#ece0c1;
+}
+.seal{
+  position:absolute;
+  top:70px; left:50%;
+  transform:translate(-50%,0);
+  width:52px; height:52px;
+  background: var(--rose);
+  border-radius:50%;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:22px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.25);
+  transition: transform .5s ease;
+}
+.envelope-wrap:hover .seal{transform:translate(-50%,0) scale(1.08) rotate(-6deg);}
+.hint{
+  margin-top:1.75rem;
+  font-size:1.05rem;
+  color:var(--ink-soft);
+  letter-spacing:.02em;
+}
+
+/* ---- Letter ---- */
+.letter-card{
+  background: var(--paper);
+  max-width:520px;
+  width:100%;
+  border-radius:4px;
+  padding:2.75rem 2.25rem 2.25rem;
+  box-shadow: 0 18px 45px rgba(60,45,20,.18);
+  border:1px solid var(--paper-shadow);
+  position:relative;
+}
+.letter-heading{
+  font-family:'Dancing Script', cursive;
+  font-size:2.6rem;
+  color:var(--rose-deep);
+  margin:0 0 1.25rem;
+}
+.letter-body{
+  font-size:1.28rem;
+  line-height:1.75;
+  color:var(--ink);
+  white-space:pre-line;
+  text-align:left;
+}
+.signature{
+  font-family:'Dancing Script', cursive;
+  font-size:1.9rem;
+  color:var(--rose-deep);
+  margin-top:1.5rem;
+  text-align:right;
+}
+
+/* ---- Buttons ---- */
+.btn{
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.15rem;
+  letter-spacing:.03em;
+  padding:.75rem 2.1rem;
+  border-radius:999px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--ink);
+  cursor:pointer;
+  transition: all .25s ease;
+}
+.btn:hover{background:var(--gold); color:#fff;}
+.btn.primary{
+  background:var(--rose);
+  border-color:var(--rose);
+  color:#fff;
+}
+.btn.primary:hover{background:var(--rose-deep); border-color:var(--rose-deep);}
+
+.space-mode .btn{
+  border-color:var(--gold-star);
+  color:#f1ead9;
+}
+.space-mode .btn:hover{background:var(--gold-star); color:var(--navy-0);}
+.space-mode .btn.primary{
+  background:var(--rose);
+  border-color:var(--rose);
+  color:#fff;
+}
+.space-mode .btn.primary:hover{background:#e08488; border-color:#e08488;}
+
+.next-row{margin-top:2rem;}
+
+/* ---- Question ---- */
+.question-title{
+  font-size:2.1rem;
+  margin:0 0 .5rem;
+}
+.question-sub{
+  color:var(--ink-soft);
+  font-size:1.15rem;
+  margin-bottom:2.5rem;
+}
+.space-mode .question-sub{color:#b9b3c9;}
+.choice-row{
+  position:relative;
+  display:flex;
+  gap:1.5rem;
+  justify-content:center;
+  min-height:60px;
+  width:100%;
+  max-width:420px;
+}
+#noBtn{position:relative; transition: transform .18s ease;}
+
+/* ---- Time picker ---- */
+.time-title{font-size:2rem; margin:0 0 2rem;}
+.time-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:1rem;
+  max-width:360px;
+  width:100%;
+  margin-bottom:2.25rem;
+}
+.time-chip{
+  font-family:'Space Grotesk', sans-serif;
+  font-size:1.1rem;
+  padding:.9rem;
+  border-radius:10px;
+  border:1px solid var(--gold-star);
+  background:transparent;
+  color:#f1ead9;
+  cursor:pointer;
+  transition: all .2s ease;
+}
+.time-chip:hover{background:rgba(231,205,143,.12);}
+.time-chip.selected{
+  background: var(--gold-star);
+  color:var(--navy-0);
+  font-weight:600;
+}
+
+/* ---- Ticket ---- */
+.ticket{
+  font-family:'Space Grotesk', sans-serif;
+  width:100%;
+  max-width:420px;
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(231,205,143,.4);
+  border-radius:16px;
+  padding:0;
+  overflow:hidden;
+  box-shadow: 0 25px 60px rgba(0,0,0,.4);
+}
+.ticket-top{
+  padding:1.75rem 1.75rem 1.25rem;
+  text-align:left;
+}
+.ticket-brand{
+  font-size:.8rem;
+  letter-spacing:.25em;
+  color:var(--gold-star);
+  margin:0 0 .3rem;
+}
+.ticket-place{
+  font-size:2rem;
+  margin:0 0 1.5rem;
+  color:#f1ead9;
+}
+.ticket-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:1rem;
+}
+.ticket-label{
+  font-size:.72rem;
+  letter-spacing:.15em;
+  color:#8f89a8;
+  margin:0 0 .25rem;
+}
+.ticket-value{
+  font-size:1.05rem;
+  color:#f1ead9;
+  margin:0;
+}
+.perforation{
+  position:relative;
+  height:0;
+  border-top:2px dashed rgba(231,205,143,.4);
+  margin:0 1.75rem;
+}
+.perforation::before,.perforation::after{
+  content:"";
+  position:absolute;
+  top:-11px;
+  width:22px; height:22px;
+  border-radius:50%;
+  background: var(--navy-1);
+}
+.perforation::before{left:-33px;}
+.perforation::after{right:-33px;}
+.ticket-bottom{
+  padding:1.25rem 1.75rem 1.75rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.ticket-guests{
+  font-size:1.15rem;
+  color:#f1ead9;
+}
+.ticket-code{
+  font-size:.75rem;
+  letter-spacing:.1em;
+  color:#8f89a8;
+}
+.confirm-tag{
+  display:inline-block;
+  font-size:.75rem;
+  letter-spacing:.15em;
+  color:#0b1330;
+  background:var(--gold-star);
+  padding:.3rem .8rem;
+  border-radius:999px;
+  margin-bottom:1.25rem;
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="stage active" id="stage-envelope">
+  <div class="envelope-wrap fade-in" onclick="goTo('letter')">
+    <div class="envelope">
+      <div class="seal">&#10084;</div>
+    </div>
+  </div>
+  <p class="hint fade-in">Clique sur l'enveloppe</p>
+</div>
+
+<div class="stage" id="stage-letter">
+  <div class="letter-card fade-in">
+    <p class="letter-heading">Joyeux anniversaire mon Nini ❤️</p>
+    <p class="letter-body">Merci pour tous les bons moments qu'on passe ensemble, pour les rires, les délires, ton soutien et simplement pour la personne que tu es au quotidien.
+
+J'ai beaucoup de chance de t'avoir à mes côtés et de pouvoir partager tous ces petits moments avec toi.
+
+J'espère que cette nouvelle année t'apportera tout ce que tu souhaites. Profite bien de ta journée, fais-toi plaisir, tu le mérites ❤️
+
+Je t'aime fort.</p>
+    <p class="signature">Ta Zézouille</p>
+    <div class="next-row">
+      <button class="btn primary" onclick="goTo('question')">Mais attends, j'ai pas fini...</button>
+    </div>
+  </div>
+</div>
+
+<div class="stage" id="stage-question">
+  <h2 class="question-title fade-in">Une petite question</h2>
+  <p class="question-sub fade-in">Es-tu libre le 31 juillet au soir pour un petit resto ?</p>
+  <div class="choice-row fade-in">
+    <button class="btn primary" onclick="goTo('time')">Oui</button>
+    <button class="btn" id="noBtn" onmouseover="dodge()">Non</button>
+  </div>
+</div>
+
+<div class="stage" id="stage-time">
+  <h2 class="time-title fade-in">À quelle heure ?</h2>
+  <div class="time-grid fade-in">
+    <button class="time-chip" onclick="pickTime('19h30', this)">19h30</button>
+    <button class="time-chip" onclick="pickTime('20h', this)">20h</button>
+    <button class="time-chip" onclick="pickTime('20h30', this)">20h30</button>
+    <button class="time-chip" onclick="pickTime('21h', this)">21h</button>
+  </div>
+  <button class="btn primary fade-in" id="confirmBtn" onclick="goTo('restaurant')" disabled style="opacity:.4;">Confirmer</button>
+</div>
+
+<div class="stage" id="stage-restaurant">
+  <h2 class="time-title fade-in">Et pour le resto ?</h2>
+  <div class="time-grid fade-in" style="grid-template-columns:1fr;">
+    <button class="time-chip" onclick="pickRestaurant('Cosmos', this)">Cosmos</button>
+    <button class="time-chip" onclick="pickRestaurant('Le 7', this)">Le 7</button>
+    <button class="time-chip" onclick="pickRestaurant('3 Brasseurs', this)">3 Brasseurs</button>
+  </div>
+  <button class="btn primary fade-in" id="confirmRestaurantBtn" onclick="goTo('ticket')" disabled style="opacity:.4;">Confirmer</button>
+</div>
+
+<div class="stage" id="stage-ticket">
+  <div class="ticket fade-in">
+    <div class="ticket-top">
+      <span class="confirm-tag">Réservation confirmée</span>
+      <p class="ticket-brand">RESTAURANT</p>
+      <p class="ticket-place" id="ticket-place">—</p>
+      <div class="ticket-row">
+        <div>
+          <p class="ticket-label">Date</p>
+          <p class="ticket-value">31 juillet</p>
+        </div>
+        <div>
+          <p class="ticket-label">Heure</p>
+          <p class="ticket-value" id="ticket-time">—</p>
+        </div>
+        <div>
+          <p class="ticket-label">Table</p>
+          <p class="ticket-value">Pour 2</p>
+        </div>
+      </div>
+    </div>
+    <div class="perforation"></div>
+    <div class="ticket-bottom">
+      <span class="ticket-guests">Nini &amp; Zézouille</span>
+      <span class="ticket-code">COS-3107</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function goTo(stage){
+  document.querySelectorAll('.stage').forEach(s=>s.classList.remove('active'));
+  document.getElementById('stage-'+stage).classList.add('active');
+  if(stage==='question' || stage==='time' || stage==='restaurant' || stage==='ticket'){
+    document.body.classList.add('space-mode');
+    document.getElementById('stars').classList.add('show');
+  }
+}
+
+function dodge(){
+  const btn = document.getElementById('noBtn');
+  const row = btn.parentElement.getBoundingClientRect();
+  const maxX = row.width - 90;
+  const x = (Math.random()*2-1) * maxX * 0.6;
+  const y = (Math.random()*2-1) * 30;
+  btn.style.transform = 'translate('+x+'px,'+y+'px)';
+}
+
+let selectedTime = null;
+function pickTime(t, el){
+  selectedTime = t;
+  document.querySelectorAll('.time-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('ticket-time').textContent = t;
+  const confirmBtn = document.getElementById('confirmBtn');
+  confirmBtn.disabled = false;
+  confirmBtn.style.opacity = 1;
+}
+
+let selectedRestaurant = null;
+function pickRestaurant(r, el){
+  selectedRestaurant = r;
+  el.parentElement.querySelectorAll('.time-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('ticket-place').textContent = r;
+  const confirmBtn = document.getElementById('confirmRestaurantBtn');
+  confirmBtn.disabled = false;
+  confirmBtn.style.opacity = 1;
+}
+
+(function makeStars(){
+  const container = document.getElementById('stars');
+  const count = 70;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = Math.random()*2 + 1;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.top = Math.random()*100+'%';
+    s.style.left = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*3.5)+'s';
+    container.appendChild(s);
+  }
+})();
+</script>
+
+</body>
+</html>
